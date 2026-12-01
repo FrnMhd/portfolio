@@ -3,18 +3,27 @@
 import { useState } from "react";
 import Reveal from "@/components/Reveal";
 import { motion, AnimatePresence } from "framer-motion";
+import ProjectTopology, { type TopologyId } from "@/components/ProjectTopology";
 
 export default function Projects() {
   const [activeProject, setActiveProject] = useState<number | null>(0);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  const projects = [
+  const projects: {
+    title: string;
+    desc: string;
+    tech: string[];
+    link: string;
+    num: string;
+    topology: TopologyId;
+  }[] = [
     {
       title: "Stream Gateway — Lightweight HLS Streaming CDN",
       desc: "A custom Node.js reverse-proxy streaming gateway for HLS video delivery. Implemented playlist processing (.m3u8), dynamic URL rewriting, and segment caching to slash upstream origin server load and optimize media request pipelines.",
       tech: ["Node.js", "HLS", "HTTP", "Reverse Proxy", "Caching", "REST APIs"],
       link: "https://github.com/FrnMhd",
       num: "01",
+      topology: "stream-gateway",
     },
     {
       title: "TaskFlow — Asynchronous Job Processing System",
@@ -22,13 +31,15 @@ export default function Projects() {
       tech: ["Java 21", "Spring Boot", "PostgreSQL", "Docker", "Maven", "JUnit"],
       link: "https://github.com/FrnMhd",
       num: "02",
+      topology: "taskflow",
     },
     {
       title: "Enterprise LMS & ERP Production Platform",
-      desc: "A high-durability production platform serving 20,000+ active students and institutional users across Kerala. Architected modular backend workflows for admissions, coursework, assessments, payment gateway integrations, and granular multi-tenant role-based access control (RBAC).",
+      desc: "A high-durability production platform serving 30,000+ active students and institutional users across Kerala. Architected modular backend workflows for admissions, coursework, assessments, payment gateway integrations, and granular multi-tenant role-based access control (RBAC).",
       tech: ["PHP", "Laravel", "CodeIgniter", "MySQL", "REST APIs", "RBAC"],
       link: "https://github.com/FrnMhd",
       num: "03",
+      topology: "enterprise-lms",
     },
     {
       title: "Bi-Vision — Predictive Sales Intelligence Platform",
@@ -36,6 +47,7 @@ export default function Projects() {
       tech: ["Python", "Flask", "Pandas", "Prophet ML", "Data Pipelines"],
       link: "https://github.com/FrnMhd/BI-Vision-sales-forecasting",
       num: "04",
+      topology: "bi-vision",
     },
   ];
 
@@ -45,7 +57,7 @@ export default function Projects() {
       className="py-32 bg-background relative overflow-hidden border-b border-stone-800"
     >
       <div className="max-w-6xl mx-auto px-6 relative z-10">
-        
+
         {/* Section Header */}
         <Reveal>
           <div className="mb-20">
@@ -69,9 +81,8 @@ export default function Projects() {
                 key={i}
                 onMouseEnter={() => setHoveredIdx(i)}
                 onMouseLeave={() => setHoveredIdx(null)}
-                className={`relative border-b border-stone-800 transition-all duration-300 ${
-                  isExpanded ? "bg-surface/20" : isHovered ? "bg-surface/10" : ""
-                }`}
+                className={`relative border-b border-stone-800 transition-all duration-300 ${isExpanded ? "bg-surface/20" : isHovered ? "bg-surface/10" : ""
+                  }`}
               >
                 {/* Tactical Reticle Lock Corner Brackets on Hover/Expand */}
                 <AnimatePresence>
@@ -127,12 +138,12 @@ export default function Projects() {
                         <span className="w-1.5 h-1.5 bg-accent rounded-full animate-ping" />
                       )}
                     </div>
-                    
+
                     <span className="font-serif text-3xl md:text-4xl font-light text-ivory group-hover:text-brass transition-colors duration-300">
                       {project.title}
                     </span>
                   </div>
-                  
+
                   <div className="mt-4 md:mt-0 font-mono text-[10px] uppercase tracking-wider text-sand group-hover:text-accent transition-colors duration-300">
                     {isExpanded ? "[ collapse ]" : "[ expand ]"}
                   </div>
@@ -140,20 +151,19 @@ export default function Projects() {
 
                 {/* Accordion Content Panel */}
                 <div
-                  className={`overflow-hidden transition-all duration-500 ease-in-out px-4 ${
-                    isExpanded ? "max-h-[500px] opacity-100 pb-12" : "max-h-0 opacity-0"
-                  }`}
+                  className={`overflow-hidden transition-all duration-500 ease-in-out px-4 ${isExpanded ? "max-h-[750px] opacity-100 pb-12" : "max-h-0 opacity-0"
+                    }`}
                 >
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-4 border-t border-stone-800/80">
-                    
-                    {/* Left details (8 cols) */}
-                    <div className="md:col-span-8 flex flex-col justify-between">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 border-t border-stone-800/80 items-start">
+
+                    {/* Left details (7 cols) */}
+                    <div className="lg:col-span-7 flex flex-col justify-between">
                       <p className="font-sans text-sm text-sand leading-relaxed max-w-2xl mb-6">
                         {project.desc}
                       </p>
 
                       {/* Tech stack */}
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-2 mb-6">
                         {project.tech.map((t, idx) => (
                           <span
                             key={idx}
@@ -163,19 +173,23 @@ export default function Projects() {
                           </span>
                         ))}
                       </div>
+
+                      <div>
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/btn relative inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ivory border border-accent/50 px-5 py-2.5 hover:bg-accent hover:text-background transition-all duration-300 shadow-[0_0_15px_rgba(200,112,64,0.15)]"
+                        >
+                          <span>[ open project ]</span>
+                          <span className="group-hover/btn:translate-x-1 transition-transform">→</span>
+                        </a>
+                      </div>
                     </div>
 
-                    {/* Right link action (4 cols) */}
-                    <div className="md:col-span-4 flex md:justify-end items-end">
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/btn relative inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ivory border border-accent/50 px-6 py-3 hover:bg-accent hover:text-background transition-all duration-300 shadow-[0_0_15px_rgba(200,112,64,0.15)]"
-                      >
-                        <span>[ open project ]</span>
-                        <span className="group-hover/btn:translate-x-1 transition-transform">→</span>
-                      </a>
+                    {/* Right architectural topology schematic (5 cols) */}
+                    <div className="lg:col-span-5 flex items-center">
+                      <ProjectTopology id={project.topology} />
                     </div>
 
                   </div>

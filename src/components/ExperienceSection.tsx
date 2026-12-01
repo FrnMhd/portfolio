@@ -33,7 +33,7 @@ export default function ExperienceSection() {
       loc: "Calicut, IN",
       isCurrent: true,
       points: [
-        "Architect and maintain production backend modules and RESTful APIs serving 20,000+ users across educational platforms.",
+        "Architect and maintain production backend modules and RESTful APIs serving 30,000+ users across educational platforms.",
         "Engineered role-based access control (RBAC), secure payment gateway integrations, and data-driven administrative workflows.",
         "Spearheaded database schema design, query optimization, and cross-client API contracts for web and mobile consumers.",
       ],
@@ -109,8 +109,8 @@ export default function ExperienceSection() {
                         : undefined,
                   }}
                   className={`relative py-12 border-b border-stone-800 grid grid-cols-1 md:grid-cols-12 gap-8 items-start transition-all duration-300 px-6 ${isHovered
-                      ? "bg-surface/25 border-accent/40 shadow-[0_10px_30px_rgba(0,0,0,0.3)]"
-                      : "hover:bg-surface/10"
+                    ? "bg-surface/25 border-accent/40 shadow-[0_10px_30px_rgba(0,0,0,0.3)]"
+                    : "hover:bg-surface/10"
                     }`}
                 >
                   {/* Tactical Reticle Lock Corner Brackets on Hover */}
@@ -219,8 +219,8 @@ export default function ExperienceSection() {
                         <span
                           key={idx}
                           className={`px-2.5 py-1 text-[9px] font-mono uppercase tracking-wider transition-colors duration-200 ${isHovered
-                              ? "text-accent border border-accent/40 bg-accent/10"
-                              : "text-brass border border-stone-800 bg-surface/30"
+                            ? "text-accent border border-accent/40 bg-accent/10"
+                            : "text-brass border border-stone-800 bg-surface/30"
                             }`}
                         >
                           {tag}

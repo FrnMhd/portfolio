@@ -67,9 +67,9 @@ export const STORY_STAGES: StoryStage[] = [
     title: "Hardened Production Deployment",
     highlight: "Monolith",
     description:
-      "The decoupled tiers reassemble into containerized Docker deployments — fortified by automated regression suites, origin offloading, and continuous observability serving 20,000+ users.",
+      "The decoupled tiers reassemble into containerized Docker deployments — fortified by automated regression suites, origin offloading, and continuous observability serving 30,000+ users.",
     specs: [
-      { label: "SCALE", value: "20,000+ Active Users Served" },
+      { label: "SCALE", value: "30,000+ Active Users Served" },
       { label: "CONTAINER", value: "Dockerized Reproducible Runtime" },
       { label: "RECOVERY", value: "Zero-Downtime Rollback & Health Probes" },
     ],
@@ -243,7 +243,7 @@ function ArchitecturalCardStack({ progress }: VisualProps) {
               <div className="p-3 bg-surface border border-accent/30">
                 <div className="flex justify-between items-center text-[10px] mb-1">
                   <span className="text-sand">ACTIVE_SCALE</span>
-                  <span className="text-ivory font-bold">20,000+ USERS SERVED</span>
+                  <span className="text-ivory font-bold">30,000+ USERS SERVED</span>
                 </div>
                 <div className="w-full bg-background h-1.5 border border-stone-800">
                   <div className="h-full bg-accent w-[96%]" />
@@ -543,8 +543,8 @@ export default function ScrollStory({ customVisual }: ScrollStoryProps) {
       className="relative h-[240vh] md:h-[320vh] lg:h-[380vh] bg-background border-b border-stone-800"
     >
       {/* Pinned Viewport Container (Sticky 100vh) */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden px-6 py-10 md:py-16">
-        
+      <div className="sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden px-6 pt-24 sm:pt-28 pb-10 md:pb-14">
+
         {/* Top Header Row in Sticky Viewport */}
         <div className="max-w-6xl w-full mx-auto flex items-center justify-between border-b border-stone-800/80 pb-5 mb-auto relative z-20">
           <div>
@@ -604,10 +604,10 @@ export default function ScrollStory({ customVisual }: ScrollStoryProps) {
 
         {/* Center Arena: 2-Column Responsive Layout (Text + Persistent Visual) */}
         <div className="max-w-6xl w-full mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center relative z-20">
-          
+
           {/* Left Column: Crossfading Story Stage Text (5 cols) */}
           <div className="lg:col-span-5 relative min-h-[220px] sm:min-h-[250px] flex items-center">
-            
+
             {/* Stage 01 Text Card */}
             <motion.div
               style={{ opacity: stage0Opacity, y: stage0Y }}
@@ -743,10 +743,10 @@ export default function ScrollStory({ customVisual }: ScrollStoryProps) {
                             i === 0
                               ? activeStage0
                               : i === 1
-                              ? activeStage1
-                              : i === 2
-                              ? activeStage2
-                              : activeStage3,
+                                ? activeStage1
+                                : i === 2
+                                  ? activeStage2
+                                  : activeStage3,
                         }}
                         className="w-1 h-1 bg-accent"
                       />

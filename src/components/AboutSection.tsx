@@ -24,7 +24,7 @@ export default function AboutSection() {
       className="py-32 bg-background relative overflow-hidden border-b border-stone-800"
     >
       <div className="max-w-6xl mx-auto px-6 relative">
-        
+
         {/* Section Header */}
         <Reveal>
           <div className="mb-20">
@@ -39,14 +39,14 @@ export default function AboutSection() {
 
         {/* Biography & Skills Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-          
+
           {/* Biography Text (7 cols) */}
           <div className="lg:col-span-7 space-y-6 font-sans text-sm md:text-base text-sand leading-relaxed">
             <Reveal delay={0.2}>
               <div>
                 <span className="font-mono text-brass uppercase tracking-widest text-[10px] font-semibold block mb-2">{"// BACKGROUND"}</span>
                 <p>
-                  I am a backend-focused software engineer building resilient APIs, asynchronous job processing engines, and media streaming gateways. 
+                  I am a backend-focused software engineer building resilient APIs, asynchronous job processing engines, and media streaming gateways.
                   Rather than being tied to any single language, I approach engineering through core system fundamentals — concurrency, data consistency, caching, and clean service decoupling.
                 </p>
               </div>
@@ -56,7 +56,7 @@ export default function AboutSection() {
               <div>
                 <span className="font-mono text-brass uppercase tracking-widest text-[10px] font-semibold block mb-2">{"// FOCUS"}</span>
                 <p>
-                  My hands-on production experience spans high-traffic platforms serving 20,000+ active users. 
+                  My hands-on production experience spans high-traffic platforms serving 30,000+ active users.
                   Currently expanding across Java, Spring Boot, and Go while shipping robust Node.js and PHP/Laravel backend services.
                 </p>
               </div>
@@ -68,11 +68,11 @@ export default function AboutSection() {
             <Reveal delay={0.4}>
               <div>
                 <span className="text-brass uppercase tracking-widest text-[10px] font-semibold block mb-4">{"// CORE_SKILLS"}</span>
-                
+
                 <div className="border-t border-stone-800 divide-y divide-stone-800">
                   {categories.map((cat, idx) => (
                     <div key={idx} className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
-                      
+
                       {/* Left category title */}
                       <div className="sm:col-span-4 text-accent font-semibold tracking-wider uppercase text-[10px]">
                         {cat.title}
@@ -81,7 +81,7 @@ export default function AboutSection() {
                       {/* Right list items */}
                       <div className="sm:col-span-8 flex flex-wrap gap-2">
                         {cat.items.map((item, itemIdx) => (
-                          <span 
+                          <span
                             key={itemIdx}
                             className="px-2 py-0.5 border border-stone-850 bg-surface/20 text-ivory text-[10px] tracking-wide"
                           >
