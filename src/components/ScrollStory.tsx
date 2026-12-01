@@ -466,8 +466,8 @@ export default function ScrollStory({ customVisual }: ScrollStoryProps) {
       containerRef.current.offsetHeight - window.innerHeight;
     const targetScrollY =
       containerTop + totalScrollableDistance * targetProgress;
-    if (typeof window !== "undefined" && (window as any).lenis) {
-      (window as any).lenis.scrollTo(targetScrollY, { duration: 1.25 });
+    if (typeof window !== "undefined" && window.__lenis) {
+      window.__lenis.scrollTo(targetScrollY, { duration: 1.25 });
     } else {
       window.scrollTo({ top: targetScrollY, behavior: "smooth" });
     }

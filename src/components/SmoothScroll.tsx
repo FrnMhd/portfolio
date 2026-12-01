@@ -3,6 +3,12 @@
 import React, { useEffect } from "react";
 import Lenis from "lenis";
 
+declare global {
+  interface Window {
+    __lenis?: Lenis;
+  }
+}
+
 export default function SmoothScroll({
   children,
 }: {
@@ -36,7 +42,7 @@ export default function SmoothScroll({
     rafId = requestAnimationFrame(raf);
 
     // Global reference for programmatic navigation
-    (window as any).lenis = lenis;
+    window.__lenis = lenis;
 
     // Pause scroll when HelloIntro is active
     const handleIntroStart = () => {
@@ -84,7 +90,7 @@ export default function SmoothScroll({
       window.removeEventListener("intro-curtain-open", handleIntroEnd);
       document.removeEventListener("click", handleAnchorClick);
       lenis.destroy();
-      delete (window as any).lenis;
+      delete window.__lenis;
     };
   }, []);
 

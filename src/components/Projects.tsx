@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Reveal from "@/components/Reveal";
 import { motion, AnimatePresence } from "framer-motion";
-import ProjectTopology, { type TopologyId } from "@/components/ProjectTopology";
+import ProjectTopology from "@/components/ProjectTopology";
 import ProjectCaseStudyDrawer, {
   type CaseStudyProject,
 } from "@/components/ProjectCaseStudyDrawer";
