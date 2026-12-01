@@ -118,6 +118,15 @@ export default function Navbar() {
             );
           })}
 
+          {/* Command Palette Trigger */}
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+            title="Open Command Palette (Ctrl+K / Cmd+K)"
+            className="flex items-center gap-1 px-2.5 py-1.5 text-[10px] text-sand hover:text-accent border border-stone-800 hover:border-accent/50 bg-surface/30 rounded-lg transition-all duration-200 uppercase tracking-widest ml-2 font-mono cursor-pointer"
+          >
+            <span>[ ⌘K ]</span>
+          </button>
+
           {/* Theme Switcher Button */}
           <button
             onClick={toggleTheme}

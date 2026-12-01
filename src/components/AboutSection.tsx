@@ -1,8 +1,32 @@
 "use client";
 
+import { useState } from "react";
 import Reveal from "@/components/Reveal";
 
+const SKILL_USAGE: Record<string, string> = {
+  JavaScript: "Stream Gateway · Frontend & Node.js Services",
+  Java: "TaskFlow Concurrency Engine (Java 21)",
+  Go: "Systems Programming & Concurrent Services",
+  PHP: "Enterprise LMS & ERP · Trogon Media (30K+ Users)",
+  Python: "Bi-Vision Predictive Sales ETL & ML API",
+  SQL: "Schema Design, Indexing & Query Optimization",
+  "Node.js": "Stream Gateway Reverse-Proxy & REST APIs",
+  "Spring Boot": "TaskFlow Worker Pool & State Machine",
+  Laravel: "Production RBAC, Payments & Admin Workflows",
+  "Express.js": "Lightweight REST Services & Middleware",
+  "Next.js": "Full-Stack Web Apps & This Portfolio",
+  Flask: "Bi-Vision Forecasting API Backend",
+  PostgreSQL: "TaskFlow Transactional Job Persistence",
+  MySQL: "Enterprise LMS & ERP Relational Core",
+  MongoDB: "Document Storage for Web Services",
+  Docker: "Containerized TaskFlow & Service Runtimes",
+  "Linux VPS": "Production Deployment & Process Management",
+  Git: "Version Control & Release Workflows",
+};
+
 export default function AboutSection() {
+  const [activeSkill, setActiveSkill] = useState<string | null>(null);
+
   const categories = [
     {
       title: "LANGUAGES",
@@ -80,18 +104,49 @@ export default function AboutSection() {
 
                       {/* Right list items */}
                       <div className="sm:col-span-8 flex flex-wrap gap-2">
-                        {cat.items.map((item, itemIdx) => (
-                          <span
-                            key={itemIdx}
-                            className="px-2 py-0.5 border border-stone-850 bg-surface/20 text-ivory text-[10px] tracking-wide"
-                          >
-                            {item}
-                          </span>
-                        ))}
+                        {cat.items.map((item, itemIdx) => {
+                          const isSelected = activeSkill === item;
+                          return (
+                            <button
+                              key={itemIdx}
+                              type="button"
+                              onMouseEnter={() => setActiveSkill(item)}
+                              onMouseLeave={() => setActiveSkill(null)}
+                              onClick={() =>
+                                setActiveSkill((prev) => (prev === item ? null : item))
+                              }
+                              className={`px-2 py-0.5 border text-[10px] tracking-wide transition-colors duration-150 cursor-pointer ${
+                                isSelected
+                                  ? "border-accent bg-accent/15 text-accent font-semibold"
+                                  : "border-stone-850 bg-surface/20 text-ivory hover:border-accent/50"
+                              }`}
+                            >
+                              {item}
+                            </button>
+                          );
+                        })}
                       </div>
 
                     </div>
                   ))}
+                </div>
+
+                {/* Live Skill Usage Telemetry Readout */}
+                <div className="mt-4 pt-3 border-t border-stone-800/80 flex items-center justify-between gap-2 text-[10px] min-h-[28px]">
+                  {activeSkill ? (
+                    <>
+                      <span className="text-accent font-semibold uppercase tracking-wider shrink-0">
+                        [{activeSkill}] →
+                      </span>
+                      <span className="text-sand truncate text-right">
+                        {SKILL_USAGE[activeSkill]}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-stone-500 uppercase tracking-widest text-[9px]">
+                      {"// HOVER OR TAP A SKILL TO INSPECT USAGE"}
+                    </span>
+                  )}
                 </div>
 
               </div>

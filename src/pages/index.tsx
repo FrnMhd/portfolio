@@ -14,9 +14,17 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Farhan M — Developer & Automation Designer</title>
-        <meta name="description" content="Farhan M's personal developer portfolio showcasing architectural design, software development, and automation." />
+        <title>Farhan M — Backend & Distributed Systems Engineer</title>
+        <meta name="description" content="Backend & distributed systems engineer building high-throughput streaming gateways, asynchronous job engines, and production APIs serving 30,000+ users." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Farhan M — Backend & Distributed Systems Engineer" />
+        <meta property="og:description" content="High-throughput streaming gateways, asynchronous job engines, and production APIs serving 30,000+ users." />
+        <meta property="og:image" content="/og-image.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Farhan M — Backend & Distributed Systems Engineer" />
+        <meta name="twitter:description" content="High-throughput streaming gateways, asynchronous job engines, and production APIs serving 30,000+ users." />
+        <meta name="twitter:image" content="/og-image.png" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <HelloIntro />

@@ -4,10 +4,12 @@ import { useState } from "react";
 import Reveal from "@/components/Reveal";
 import { motion, AnimatePresence } from "framer-motion";
 import ProjectTopology, { type TopologyId } from "@/components/ProjectTopology";
+import ProjectCaseStudyDrawer, { type CaseStudyProject } from "@/components/ProjectCaseStudyDrawer";
 
 export default function Projects() {
   const [activeProject, setActiveProject] = useState<number | null>(0);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudyProject | null>(null);
 
   const projects: {
     title: string;
@@ -174,12 +176,20 @@ export default function Projects() {
                         ))}
                       </div>
 
-                      <div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCaseStudy(project)}
+                          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent border border-accent/60 bg-accent/10 px-5 py-2.5 hover:bg-accent hover:text-background transition-all duration-300 cursor-pointer"
+                        >
+                          <span>[ case study ]</span>
+                        </button>
+
                         <a
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/btn relative inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ivory border border-accent/50 px-5 py-2.5 hover:bg-accent hover:text-background transition-all duration-300 shadow-[0_0_15px_rgba(200,112,64,0.15)]"
+                          className="group/btn relative inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ivory border border-stone-700 hover:border-accent/60 px-5 py-2.5 transition-all duration-300"
                         >
                           <span>[ open project ]</span>
                           <span className="group-hover/btn:translate-x-1 transition-transform">→</span>
@@ -216,6 +226,12 @@ export default function Projects() {
         </Reveal>
 
       </div>
+
+      {/* Case Study Slide-Over Drawer */}
+      <ProjectCaseStudyDrawer
+        project={selectedCaseStudy}
+        onClose={() => setSelectedCaseStudy(null)}
+      />
     </section>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Reveal from "@/components/Reveal";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 // Character codes for "+91 95267 12155" to prevent static HTML/crawler indexing
 const OBFUSCATED_TEL = [43, 57, 49, 32, 57, 53, 50, 54, 55, 32, 49, 50, 49, 53, 53];
@@ -55,6 +55,29 @@ function CopyReticleButton({
 
 export default function ContactSection() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [istTime, setIstTime] = useState<string>("UTC +05:30");
+  const [rawOrigin, setRawOrigin] = useState<string>("https://farhanm.dev");
+
+  // Live IST telemetry clock + current origin for curl easter egg
+  useEffect(() => {
+    setRawOrigin(window.location.origin);
+
+    const updateClock = () => {
+      const formatted = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).format(new Date());
+      setIstTime(`${formatted} IST · UTC +05:30`);
+    };
+
+    updateClock();
+    const timer = setInterval(updateClock, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   // Anti-crawler Phone Reveal State
   const [phoneRevealed, setPhoneRevealed] = useState<boolean>(false);
@@ -100,6 +123,81 @@ export default function ContactSection() {
         id="contact"
         className="py-32 bg-background relative overflow-hidden border-b border-stone-850"
       >
+        {/* Gargantua Event-Horizon Arc (Bookend Motif to Hero Spacetime Lattice) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden"
+        >
+          {/* Soft Accretion Horizon Glow */}
+          <div
+            className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[110vw] max-w-6xl h-80 opacity-75"
+            style={{
+              background:
+                "radial-gradient(ellipse 65% 55% at 50% 100%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, color-mix(in srgb, var(--text-brass) 6%, transparent) 42%, transparent 74%)",
+            }}
+          />
+
+          {/* Sweeping Orbital Horizon Arcs */}
+          <svg
+            viewBox="0 0 1440 420"
+            preserveAspectRatio="none"
+            className="absolute bottom-0 inset-x-0 w-full h-[260px] md:h-[340px]"
+          >
+            <defs>
+              <linearGradient id="gargantuaArc" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="var(--accent)" stopOpacity="0" />
+                <stop offset="22%" stopColor="var(--accent)" stopOpacity="0.28" />
+                <stop offset="50%" stopColor="var(--text-brass)" stopOpacity="0.52" />
+                <stop offset="78%" stopColor="var(--accent)" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="gargantuaInnerArc" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="var(--border-strong)" stopOpacity="0" />
+                <stop offset="50%" stopColor="var(--accent)" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="var(--border-strong)" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+
+            {/* Primary Accretion Horizon Limb */}
+            <path
+              d="M -80 420 Q 720 110 1520 420"
+              fill="none"
+              stroke="url(#gargantuaArc)"
+              strokeWidth="1.4"
+            />
+
+            {/* Secondary Inner Gravitational Ring */}
+            <path
+              d="M 40 420 Q 720 165 1400 420"
+              fill="none"
+              stroke="url(#gargantuaInnerArc)"
+              strokeWidth="0.9"
+              strokeDasharray="4 8"
+            />
+
+            {/* Slow Orbiting Horizon Beacon */}
+            {!prefersReducedMotion && (
+              <motion.circle
+                r="2.6"
+                fill="var(--accent)"
+                initial={{ offsetDistance: "12%", opacity: 0 }}
+                animate={{
+                  offsetDistance: ["12%", "88%"],
+                  opacity: [0, 0.85, 0.85, 0],
+                }}
+                transition={{
+                  duration: 14,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                style={{
+                  offsetPath: 'path("M -80 420 Q 720 110 1520 420")',
+                }}
+              />
+            )}
+          </svg>
+        </div>
+
         <div className="max-w-6xl mx-auto px-6 relative z-10">
 
           {/* Section Header */}
@@ -142,7 +240,7 @@ export default function ContactSection() {
                     {"// AVAILABILITY"}
                   </span>
                   <span className="text-[9px] text-stone-500 uppercase tracking-widest">
-                    UTC +05:30
+                    {istTime}
                   </span>
                 </div>
 
@@ -344,6 +442,19 @@ export default function ContactSection() {
             >
               [ TEXT VERSION ]
             </a>
+            <span>•</span>
+            <button
+              type="button"
+              onClick={() => handleCopy(`curl -L ${rawOrigin}/raw`, "curl")}
+              title="Copy terminal curl command for plain text version"
+              className={`normal-case tracking-wider transition-colors cursor-pointer ${
+                copiedKey === "curl"
+                  ? "text-accent font-semibold"
+                  : "text-stone-400 hover:text-accent"
+              }`}
+            >
+              {copiedKey === "curl" ? "[ COPIED CURL! ]" : "[ $ curl -L /raw ]"}
+            </button>
             <span>•</span>
             <span>[ ALL_RIGHTS_RESERVED ]</span>
           </div>
