@@ -41,9 +41,9 @@ export default function Navbar() {
     { href: "#contact", label: "contact" },
   ];
 
-  const handleReplayIntro = () => {
-    window.dispatchEvent(new CustomEvent("replay-hello-intro"));
-  };
+  // const handleReplayIntro = () => {
+  //   window.dispatchEvent(new CustomEvent("replay-hello-intro"));
+  // };
 
   // Liquid glass surface styling (adapts cleanly to Dark & Daylight themes)
   const glassDockStyle = scrolled
@@ -139,7 +139,7 @@ export default function Navbar() {
             <span>{theme === "dark" ? "[ DAYLIGHT ]" : "[ NIGHTFALL ]"}</span>
           </button>
 
-          {/* Replay Intro Button */}
+          {/* Replay Intro Button (hidden)
           <button
             onClick={handleReplayIntro}
             title="Replay intro animation"
@@ -148,6 +148,7 @@ export default function Navbar() {
             <span className="w-1.5 h-1.5 bg-accent animate-pulse" />
             <span>[ replay ]</span>
           </button>
+          */}
         </div>
 
         {/* Mobile Controls */}
@@ -207,7 +208,8 @@ export default function Navbar() {
                 );
               })}
 
-              <div className="flex items-center justify-between border-t border-stone-800/60 pt-4 mt-2">
+              <div className="flex items-center justify-end border-t border-stone-800/60 pt-4 mt-2">
+                {/* Replay Intro Button (hidden)
                 <button
                   onClick={() => {
                     setIsOpen(false);
@@ -218,6 +220,7 @@ export default function Navbar() {
                   <span className="w-1.5 h-1.5 bg-accent animate-pulse" />
                   <span>[ replay intro ]</span>
                 </button>
+                */}
 
                 <button
                   onClick={(e) => {
