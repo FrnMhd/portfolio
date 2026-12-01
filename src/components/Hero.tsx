@@ -40,6 +40,7 @@ export default function Hero() {
   const btnsOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const techOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
   const terrainOpacity = useTransform(scrollYProgress, [0, 0.95], [1, 0]);
+  const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
 
   // Snappy editorial cubic-bezier
   const easeCurve = [0.16, 1, 0.3, 1] as const;
@@ -181,6 +182,58 @@ export default function Hero() {
         transition={{ duration: 2.0, ease: easeCurve, delay: 0.1 }}
         className="absolute right-12 top-0 bottom-0 w-px bg-stone-850/30 hidden lg:block pointer-events-none origin-top"
       />
+
+      {/* Animated Scroll-Down Chevron Cue */}
+      <motion.a
+        href="#experience"
+        aria-label="Scroll to Experience"
+        style={{ opacity: scrollCueOpacity }}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.0, ease: easeCurve, delay: 1.0 }}
+        className="group absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 cursor-pointer select-none"
+      >
+        <span className="font-mono text-[8px] uppercase tracking-[0.28em] text-sand/70 group-hover:text-accent transition-colors">
+          Scroll
+        </span>
+        <div className="flex flex-col items-center -space-y-2 text-accent">
+          <motion.svg
+            width="18"
+            height="12"
+            viewBox="0 0 18 12"
+            fill="none"
+            animate={{ y: [0, 3, 0], opacity: [0.35, 1, 0.35] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <path
+              d="M2 2L9 9L16 2"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="square"
+            />
+          </motion.svg>
+          <motion.svg
+            width="18"
+            height="12"
+            viewBox="0 0 18 12"
+            fill="none"
+            animate={{ y: [0, 3, 0], opacity: [0.2, 0.85, 0.2] }}
+            transition={{
+              duration: 1.8,
+              delay: 0.25,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <path
+              d="M2 2L9 9L16 2"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="square"
+            />
+          </motion.svg>
+        </div>
+      </motion.a>
     </section>
   );
 }

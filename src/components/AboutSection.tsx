@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Lottie } from "lottie-react";
+import { useReducedMotion } from "framer-motion";
 import Reveal from "@/components/Reveal";
+import compassAnimation from "@/assets/lottie/compass.json";
 
 const SKILL_USAGE: Record<string, string> = {
   JavaScript: "Stream Gateway · Frontend & Node.js Services",
@@ -26,6 +29,7 @@ const SKILL_USAGE: Record<string, string> = {
 
 export default function AboutSection() {
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const categories = [
     {
@@ -51,13 +55,24 @@ export default function AboutSection() {
 
         {/* Section Header */}
         <Reveal>
-          <div className="mb-20">
-            <span className="text-[10px] text-brass font-mono uppercase tracking-widest block mb-3">
-              [ 05 / ABOUT ]
-            </span>
-            <h2 className="text-4xl md:text-5xl font-light text-ivory tracking-tight">
-              About <span className="font-serif italic font-normal text-accent">Me</span>
-            </h2>
+          <div className="mb-20 flex items-end justify-between">
+            <div>
+              <span className="text-[10px] text-brass font-mono uppercase tracking-widest block mb-3">
+                [ 05 / ABOUT ]
+              </span>
+              <h2 className="text-4xl md:text-5xl font-light text-ivory tracking-tight">
+                About <span className="font-serif italic font-normal text-accent">Me</span>
+              </h2>
+            </div>
+
+            <div className="hidden sm:flex items-center justify-center">
+              <Lottie
+                src={compassAnimation}
+                loop={!prefersReducedMotion}
+                autoplay={!prefersReducedMotion}
+                className="w-7 h-7"
+              />
+            </div>
           </div>
         </Reveal>
 
