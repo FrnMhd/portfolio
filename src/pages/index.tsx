@@ -25,7 +25,9 @@ export default function Home() {
         <meta name="twitter:title" content="Farhan M — Backend & Distributed Systems Engineer" />
         <meta name="twitter:description" content="High-throughput streaming gateways, asynchronous job engines, and production APIs serving 30,000+ users." />
         <meta name="twitter:image" content="/og-image.png" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </Head>
       <HelloIntro />
       <ScrollProgress />

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#121211" />
+  <rect x="3" y="3" width="58" height="58" rx="8" fill="none" stroke="#292826" stroke-width="1.5" />
+  <!-- Copper corner reticle ticks -->
+  <path d="M9 17V9h8M55 17V9h-8M9 47v8h8M55 47v8h-8" fill="none" stroke="#c87040" stroke-width="2" stroke-linecap="square" />
+  <!-- Serif F. Monogram -->
+  <text x="18" y="45" fill="#f4f4f0" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="400">F</text>
+  <circle cx="44" cy="42.5" r="3.4" fill="#c87040" />
+</svg>
